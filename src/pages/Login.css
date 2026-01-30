@@ -1,118 +1,177 @@
-/* src/pages/Home.css */
+/* src/pages/Login.css */
 
-.forest-scene-container {
-  width: 100%;
-  height: 100vh;
-  position: relative;
-  overflow: hidden;
-  background-color: #DAC4EE; /* Tu lila */
-}
-
-.parallax-layer img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  opacity: 0.35;
-}
-
-.foreground-scroll-content {
-  position: relative;
-  z-index: 10;
-  height: 100%;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column-reverse; /* Scroll de abajo hacia arriba */
-  padding-bottom: 50px;
-}
-
-/* HEADER FIJO */
-.top-stats-row {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  padding: 50px 20px 20px;
-  background: linear-gradient(to bottom, #DAC4EE, transparent);
-}
-
-.unit-floating-card {
-  background: #4DD4F0; /* Tu Cyan */
-  width: 85%; margin: 60px auto;
-  padding: 20px; border-radius: 24px;
-  box-shadow: 0 8px 0px #3bbbd6;
-  color: white;
-  text-align: center;
-  order: 999;
-}
-
-/* CONTENEDOR DEL MAPA */
-.path-container-main {
-  position: relative;
-  height: 1100px;
-  width: 100%;
-}
-
-.dotted-line-svg {
-  position: absolute;
-  top: 0; width: 100%; height: 100%;
-}
-
-/* POSICIONAMIENTO DE NODOS SOBRE LA CURVA */
-.node-wrapper {
-  position: absolute;
+/* Contenedor principal */
+.login-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  z-index: 10;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
 }
 
-.node-inicio { bottom: 50px; left: 15%; }
-.node-familia { bottom: 320px; left: 45%; }
-.node-comida { bottom: 580px; left: 55%; }
-.node-examen { bottom: 850px; left: 35%; }
+/* Área de la Mascota */
+.mascot-area {
+  position: relative;
+  margin-bottom: 2rem;
+  text-align: center;
+}
 
-/* ESTILO DE NIVELES */
-.glass-node {
-  width: 80px; height: 80px;
-  background: white;
+.mascot-emoji {
+  font-size: 80px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Efecto de Resplandor Púrpura */
+.mascot-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(138,43,226,0.6) 0%, rgba(255,255,255,0) 70%);
   border-radius: 50%;
-  display: flex; justify-content: center; align-items: center;
-  border: 5px solid #7B18F0; /* Tu Púrpura */
-  box-shadow: 0 6px 0px #CBB4E0;
+  animation: pulse 2s infinite;
+  z-index: 1;
 }
 
-.glass-node.locked {
-  background: #f0f0f0;
-  border-color: #B8A1CC;
-  box-shadow: 0 6px 0px #d1c1e0;
+/* Título */
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 2rem;
+  text-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }
 
-.node-label-small {
-  color: #7B18F0;
-  font-weight: 900;
-  font-size: 0.9rem;
-  margin-top: 8px;
+.kichwa-highlight {
+  color: #8A2BE2;
   background: white;
-  padding: 2px 12px;
+  padding: 0 10px;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+/* Inputs Modernos */
+.custom-input-item {
+  --background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
-  box-shadow: 0 2px 0px #CBB4E0;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, border 0.2s;
 }
 
-/* JAGUAR PRINCIPAL */
-.active-character-node {
-  width: 130px; height: 130px;
-  background: #7B18F0;
-  border: 5px solid white;
+.custom-input-item:focus-within {
+  transform: scale(1.02);
+  border: 2px solid #8A2BE2;
+}
+
+/* Botón 3D */
+.btn-3d {
+  --background: #8A2BE2;
+  --background-hover: #7926c7;
+  --border-radius: 12px;
+  font-weight: 800;
+  height: 50px;
+  margin-top: 20px;
+  box-shadow: 0 6px 0 #5e1da3, 0 10px 10px rgba(0,0,0,0.2);
+  transition: all 0.1s;
+}
+
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #5e1da3, 0 4px 4px rgba(0,0,0,0.2);
+}
+
+/* Animaciones */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+}
+
+/* Círculos decorativos de fondo */
+.bg-circle {
+  position: absolute;
   border-radius: 50%;
-  display: flex; justify-content: center; align-items: center;
-  box-shadow: 0 8px 0px #6213c0, 0 0 30px rgba(123, 24, 240, 0.4);
+  background: rgba(255,255,255,0.1);
+  z-index: 0;
+}
+.c1 { width: 150px; height: 150px; top: -20px; left: -20px; animation: float 6s infinite; }
+.c2 { width: 100px; height: 100px; bottom: 50px; right: -20px; animation: float 5s infinite reverse; }
+/* Tarjeta de cristal */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0 !important;
+  box-shadow: none !important;
 }
 
-.jaguar-node-img { width: 80%; }
+/* Barra de progreso */
+.custom-progress {
+  height: 10px;
+  border-radius: 5px;
+}
 
-.node-speech-bubble {
-  background: white; border-radius: 20px;
-  padding: 12px 18px; width: 200px;
-  box-shadow: 0 6px 0px #CBB4E0;
-  margin-top: 15px;
+/* Mini cápsulas de stats (racha y puntos) */
+.stat-pill {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* Tarjetas de categorías blanca */
+.category-card {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.icon-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+}
+
+/* Botón de Logout */
+.btn-logout {
+  --background: rgba(255, 255, 255, 0.1);
+  --color: white;
+  --border-color: rgba(255, 255, 255, 0.4);
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 10px;
 }
