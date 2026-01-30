@@ -1,0 +1,366 @@
+/* ================= FONDO ================= */
+.perfil-page {
+  --background: linear-gradient(135deg, #DAC4EE 0%, #16257A 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.perfil-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 20%, rgba(170, 44, 240, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(77, 212, 240, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ================= CONTAINER ================= */
+.perfil-container {
+  padding: 40px 20px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ================= HEADER ================= */
+.perfil-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.avatar-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(170, 44, 240, 0.4) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-glow 3s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+}
+
+.avatar-icon {
+  font-size: 120px;
+  color: #AA2CF0;
+  filter: drop-shadow(0 4px 20px rgba(170, 44, 240, 0.5));
+  transition: all 0.3s ease;
+}
+
+.edit-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #4DD4F0 0%, #3BA8C8 100%);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  box-shadow: 
+    0 4px 15px rgba(77, 212, 240, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 12px;
+  right: 42px;
+  width: 16px;
+  height: 16px;
+  background: #10b981;
+  border-radius: 50%;
+  border: 3px solid #1a1d29;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+.user-name {
+  color: white;
+  font-weight: 800;
+  margin: 0 0 8px;
+  font-size: 2rem;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(170, 44, 240, 0.3);
+}
+
+.user-tag {
+  color: #b4c6d8;
+  font-weight: 500;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.user-level {
+  margin-top: 8px;
+}
+
+.level-badge {
+  background: linear-gradient(135deg, #AA2CF0 0%, #7B18F0 100%);
+  color: white;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 
+    0 4px 15px rgba(170, 44, 240, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ================= STATS GRID ================= */
+.stats-grid-perfil {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.stat-item-perfil {
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: white;
+  z-index: 2;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+}
+
+.stat-info strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-info span {
+  font-size: 0.8rem;
+  color: #DAC4EE;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.stat-glow {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  opacity: 0.15;
+  filter: blur(20px);
+  z-index: 1;
+}
+
+/* ================= ACHIEVEMENTS ================= */
+.achievements-section {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievement-card {
+  background: rgba(42, 45, 51, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(170, 44, 240, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.achievement-card:hover {
+  background: rgba(42, 45, 51, 0.8);
+  border-color: rgba(170, 44, 240, 0.4);
+  box-shadow: 0 8px 20px rgba(170, 44, 240, 0.2);
+}
+
+.achievement-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: linear-gradient(135deg, #AA2CF0 0%, #4DD4F0 100%);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(170, 44, 240, 0.3);
+}
+
+.achievement-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.achievement-info strong {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.achievement-info span {
+  color: #b4c6d8;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ================= LOGOUT BUTTON ================= */
+.logout-btn {
+  margin-top: 20px;
+  --color: #ff6b6b;
+  --background: rgba(255, 107, 107, 0.1);
+  --background-hover: rgba(255, 107, 107, 0.2);
+  --border-radius: 16px;
+  font-weight: 700;
+  height: 50px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+}
+
+/* ================= PARTÍCULAS ================= */
+.profile-particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: linear-gradient(135deg, #AA2CF0, #4DD4F0);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .user-name {
+    font-size: 1.75rem;
+  }
+  
+  .stats-grid-perfil {
+    gap: 12px;
+  }
+  
+  .stat-item-perfil {
+    padding: 16px;
+  }
+  
+  .stat-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 20px;
+  }
+  
+  .stat-info strong {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .perfil-container {
+    padding: 30px 15px 100px;
+  }
+  
+  .avatar-icon {
+    font-size: 100px;
+  }
+  
+  .user-name {
+    font-size: 1.6rem;
+  }
+  
+  .stats-grid-perfil {
+    gap: 10px;
+  }
+  
+  .stat-item-perfil {
+    padding: 14px;
+    gap: 12px;
+  }
+  
+  .achievement-card {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,118 @@
+/* src/pages/Home.css */
+
+.forest-scene-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #DAC4EE; /* Tu lila */
+}
+
+.parallax-layer img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.foreground-scroll-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column-reverse; /* Scroll de abajo hacia arriba */
+  padding-bottom: 50px;
+}
+
+/* HEADER FIJO */
+.top-stats-row {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  padding: 50px 20px 20px;
+  background: linear-gradient(to bottom, #DAC4EE, transparent);
+}
+
+.unit-floating-card {
+  background: #4DD4F0; /* Tu Cyan */
+  width: 85%; margin: 60px auto;
+  padding: 20px; border-radius: 24px;
+  box-shadow: 0 8px 0px #3bbbd6;
+  color: white;
+  text-align: center;
+  order: 999;
+}
+
+/* CONTENEDOR DEL MAPA */
+.path-container-main {
+  position: relative;
+  height: 1100px;
+  width: 100%;
+}
+
+.dotted-line-svg {
+  position: absolute;
+  top: 0; width: 100%; height: 100%;
+}
+
+/* POSICIONAMIENTO DE NODOS SOBRE LA CURVA */
+.node-wrapper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.node-inicio { bottom: 50px; left: 15%; }
+.node-familia { bottom: 320px; left: 45%; }
+.node-comida { bottom: 580px; left: 55%; }
+.node-examen { bottom: 850px; left: 35%; }
+
+/* ESTILO DE NIVELES */
+.glass-node {
+  width: 80px; height: 80px;
+  background: white;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  border: 5px solid #7B18F0; /* Tu Púrpura */
+  box-shadow: 0 6px 0px #CBB4E0;
+}
+
+.glass-node.locked {
+  background: #f0f0f0;
+  border-color: #B8A1CC;
+  box-shadow: 0 6px 0px #d1c1e0;
+}
+
+.node-label-small {
+  color: #7B18F0;
+  font-weight: 900;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  background: white;
+  padding: 2px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 0px #CBB4E0;
+}
+
+/* JAGUAR PRINCIPAL */
+.active-character-node {
+  width: 130px; height: 130px;
+  background: #7B18F0;
+  border: 5px solid white;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 8px 0px #6213c0, 0 0 30px rgba(123, 24, 240, 0.4);
+}
+
+.jaguar-node-img { width: 80%; }
+
+.node-speech-bubble {
+  background: white; border-radius: 20px;
+  padding: 12px 18px; width: 200px;
+  box-shadow: 0 6px 0px #CBB4E0;
+  margin-top: 15px;
+}

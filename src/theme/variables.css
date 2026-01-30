@@ -1,0 +1,111 @@
+/* src/theme/variables.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* --- PALETA DE FONDO (Lila Principal) --- */
+  --wayra-bg: #DAC4EE;
+  --wayra-bg-card: #ffffff;      /* Tarjetas blancas para resaltar sobre el lila */
+  --wayra-border: #CBB4E0;      /* Borde lila más oscuro para profundidad */
+  
+  /* --- COLORES VIVOS (Estilo Duolingo/Ahead) --- */
+  --wayra-primary: #58cc02;      /* Verde vibrante */
+  --wayra-primary-dark: #46a302;
+  
+  --wayra-mint: #4dd4f0;         /* Cyan de tu paleta */
+  --wayra-mint-dark: #3bbbd6;
+  
+  --wayra-purple: #7b18f0;       /* Púrpura intenso de tu paleta */
+  --wayra-purple-dark: #6213c0;
+
+  --wayra-accent: #ffc800;       /* Amarillo energía */
+  --wayra-accent-dark: #e5a500;
+  
+  /* --- TEXTO (Oscuro para fondo claro) --- */
+  --wayra-text: #2d2d2d;
+  --wayra-text-dim: #6e6e6e;
+
+  /* --- IONIC OVERRIDES --- */
+  --ion-font-family: 'Nunito', sans-serif;
+  --ion-background-color: var(--wayra-bg);
+  --ion-text-color: var(--wayra-text);
+}
+
+/* --- CLASES DE UTILIDAD VIBRANTES --- */
+
+/* Tarjeta Estilo "Ahead" (Blanca con sombra lila) */
+.wayra-card {
+  background: var(--wayra-bg-card);
+  border-radius: 24px;
+  padding: 20px;
+  border: none;
+  box-shadow: 0 8px 0 var(--wayra-border); /* Sombra sólida lila */
+}
+
+/* Botón 3D con Colores de tu Paleta */
+.wayra-button-3d {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.1s ease;
+  user-select: none;
+  border: none;
+  
+  /* Color Mint de la imagen */
+  background: var(--wayra-mint);
+  color: white;
+  box-shadow: 0 5px 0 var(--wayra-mint-dark);
+}
+
+.wayra-button-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--wayra-mint-dark);
+}
+
+/* Botón Variante Púrpura */
+.wayra-button-purple {
+  background: var(--wayra-purple);
+  box-shadow: 0 5px 0 var(--wayra-purple-dark);
+}
+
+/* Burbuja del Jaguar (Ahora blanca y limpia) */
+.jaguar-bubble {
+  background: white;
+  border-radius: 20px;
+  padding: 16px 20px;
+  position: relative;
+  color: #333;
+  box-shadow: 0 6px 0 var(--wayra-border);
+  margin-left: 15px;
+  font-weight: 700;
+}
+
+.jaguar-bubble::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 12px 12px 12px 0;
+  border-style: solid;
+  border-color: transparent white transparent transparent;
+}
+
+/* Barra de progreso sólida */
+.custom-progress {
+  height: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5); /* Fondo traslúcido sobre lila */
+  border: 2px solid var(--wayra-border);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--wayra-primary); /* Verde Duolingo */
+  border-radius: 10px;
+  transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

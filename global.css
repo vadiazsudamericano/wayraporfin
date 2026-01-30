@@ -1,0 +1,33 @@
+/* --- SOBRESCRITURA DE COMPONENTES IONIC --- */
+
+ion-button {
+  /* Esto quita el estilo plano y aplica el look Duolingo */
+  --border-radius: 16px !important;
+  --box-shadow: 0 5px 0 var(--wayra-mint-dark) !important;
+  font-weight: 800 !important;
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+ion-button:active {
+  --box-shadow: 0 0px 0 transparent !important;
+  transform: translateY(4px);
+}
+
+ion-card {
+  --background: var(--wayra-bg-card);
+  --border-radius: 20px;
+  border: 2px solid var(--wayra-border) !important;
+  box-shadow: 0 4px 0 var(--wayra-border) !important;
+  margin: 16px;
+}
+
+/* Para que los inputs se vean como en tu diseño de "ahead" */
+ion-item {
+  --background: var(--wayra-bg-card);
+  --border-radius: 16px;
+  --border-color: var(--wayra-border);
+  --color: var(--wayra-text);
+  margin-bottom: 12px;
+  border: 2px solid var(--wayra-border);
+}
